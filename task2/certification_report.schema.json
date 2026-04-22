@@ -1,0 +1,233 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "report_id": {
+      "description": "认证报告ID。",
+      "format": "uuid",
+      "title": "Report Id",
+      "type": "string"
+    },
+    "candidate_dna": {
+      "$ref": "#/definitions/CandidateDNA",
+      "description": "候选人结构化 DNA。"
+    },
+    "radar_data": {
+      "$ref": "#/definitions/RadarData",
+      "description": "雷达图五维评分。"
+    },
+    "vector_1024": {
+      "description": "1024维受控能力向量，每一维映射固定原子能力索引，不允许变长或稀释。",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 1024,
+      "minItems": 1024,
+      "title": "Vector 1024",
+      "type": "array"
+    },
+    "anti_counterfeit": {
+      "$ref": "#/definitions/AntiCounterfeit",
+      "description": "防伪确权字段。"
+    },
+    "summary": {
+      "description": "150词级别战役摘要，直击并发、事务、一致性与恢复力。",
+      "maxLength": 300,
+      "minLength": 40,
+      "title": "Summary",
+      "type": "string"
+    }
+  },
+  "required": [
+    "report_id",
+    "candidate_dna",
+    "radar_data",
+    "vector_1024",
+    "anti_counterfeit",
+    "summary"
+  ],
+  "title": "GeekCertificationReport",
+  "type": "object",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "AntiCounterfeit": {
+      "additionalProperties": false,
+      "properties": {
+        "fingerprint": {
+          "description": "报告正文的 SHA-256 指纹（hex 小写），用于完整性确权。",
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Fingerprint",
+          "type": "string"
+        },
+        "signature": {
+          "description": "L9 模拟数字签名，服务端私钥链路应在生产替换为真实签名。",
+          "pattern": "^L9_AUTH_SIG:[A-F0-9]{24,128}$",
+          "title": "Signature",
+          "type": "string"
+        },
+        "timestamp": {
+          "description": "签发时间，严格 ISO 8601。",
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fingerprint",
+        "signature",
+        "timestamp"
+      ],
+      "title": "AntiCounterfeit",
+      "type": "object"
+    },
+    "CandidateDNA": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "description": "候选人唯一标识。",
+          "format": "uuid",
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "codename": {
+          "description": "候选人战术代号，要求可追踪。",
+          "title": "Codename",
+          "type": "string"
+        },
+        "target_role": {
+          "description": "目标岗位，不允许通用描述。",
+          "title": "Target Role",
+          "type": "string"
+        },
+        "years_of_experience": {
+          "maximum": 30.0,
+          "minimum": 0.0,
+          "title": "Years Of Experience",
+          "type": "number"
+        },
+        "top_skills": {
+          "description": "经过验证的硬技能清单，用于检索与防伪交叉校验。",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "minItems": 3,
+          "title": "Top Skills",
+          "type": "array"
+        },
+        "flagship_projects": {
+          "description": "高压项目证据，支撑 Oracle 判分与前端溯源展示。",
+          "items": {
+            "$ref": "#/definitions/CandidateProject"
+          },
+          "maxItems": 6,
+          "minItems": 2,
+          "title": "Flagship Projects",
+          "type": "array"
+        },
+        "generated_at": {
+          "description": "DNA生成时间，ISO 8601 UTC。",
+          "format": "date-time",
+          "title": "Generated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "codename",
+        "target_role",
+        "years_of_experience",
+        "top_skills",
+        "flagship_projects",
+        "generated_at"
+      ],
+      "title": "CandidateDNA",
+      "type": "object"
+    },
+    "CandidateProject": {
+      "additionalProperties": false,
+      "properties": {
+        "project_name": {
+          "description": "项目代号，需体现工程强度。",
+          "title": "Project Name",
+          "type": "string"
+        },
+        "domain": {
+          "description": "技术战区：分布式、存储、调度、可观测性。",
+          "title": "Domain",
+          "type": "string"
+        },
+        "impact": {
+          "description": "可量化战果，必须包含吞吐/延迟/稳定性指标。",
+          "title": "Impact",
+          "type": "string"
+        },
+        "tech_stack": {
+          "description": "核心技术栈，不接受空泛名词。",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "title": "Tech Stack",
+          "type": "array"
+        }
+      },
+      "required": [
+        "project_name",
+        "domain",
+        "impact",
+        "tech_stack"
+      ],
+      "title": "CandidateProject",
+      "type": "object"
+    },
+    "RadarData": {
+      "additionalProperties": false,
+      "properties": {
+        "code_quality": {
+          "description": "代码洁净度、边界处理与可维护性。",
+          "maximum": 10.0,
+          "minimum": 0.0,
+          "title": "Code Quality",
+          "type": "number"
+        },
+        "security_awareness": {
+          "description": "鉴权、RLS、注入防护、密钥隔离能力。",
+          "maximum": 10.0,
+          "minimum": 0.0,
+          "title": "Security Awareness",
+          "type": "number"
+        },
+        "architectural_depth": {
+          "description": "架构分层、弹性设计、容量推演能力。",
+          "maximum": 10.0,
+          "minimum": 0.0,
+          "title": "Architectural Depth",
+          "type": "number"
+        },
+        "logic_rigor": {
+          "description": "推理严谨度、故障归因闭环、反例处理能力。",
+          "maximum": 10.0,
+          "minimum": 0.0,
+          "title": "Logic Rigor",
+          "type": "number"
+        },
+        "real_world_problem_solving": {
+          "description": "真实生产问题处置效率与质量。",
+          "maximum": 10.0,
+          "minimum": 0.0,
+          "title": "Real World Problem Solving",
+          "type": "number"
+        }
+      },
+      "required": [
+        "code_quality",
+        "security_awareness",
+        "architectural_depth",
+        "logic_rigor",
+        "real_world_problem_solving"
+      ],
+      "title": "RadarData",
+      "type": "object"
+    }
+  }
+}
